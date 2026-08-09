@@ -1,10 +1,15 @@
 from fastapi import FastAPI
+from app.api.router import api_router
 
 app = FastAPI(
-    title="CyberLens API",
-    description="AI-Assisted Website Security Intelligence Platform",
+    title="CyberLens",
     version="1.0.0",
+    description="Web-based vulnerability scanner"
 )
+
+
+app.include_router(api_router)
+
 
 @app.get("/")
 async def root():
@@ -14,6 +19,7 @@ async def root():
         "version": "1.0.0",
         "message": "Welcome to CyberLens 🚀"
     }
+
 
 @app.get("/health")
 async def health():
