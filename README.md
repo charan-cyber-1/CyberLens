@@ -1,54 +1,196 @@
-# CyberLens — Integrated Prototype
+# `root@cyberlens:~#`
 
-The React frontend now talks to the FastAPI backend. Scan history, scan details, findings, discovery results and reports are loaded from the backend and persisted through the existing Supabase PostgreSQL database. The frontend does not silently fall back to mock scan results.
+<div align="center">
 
-## Run locally
+# ⚡ CyberLens
 
-### 1. Backend
+### `See the vulnerabilities. Understand the risks.`
 
-From `backend/`:
+**An intelligent web security assessment platform.**
 
-1. Copy `.env.example` to `.env`.
-2. Configure the Supabase PostgreSQL connection strings, JWT secret and CORS origin.
-3. Provision an active, verified operator account in the existing database (the backend intentionally has no public registration endpoint).
-4. Apply migrations and start FastAPI:
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![License](https://img.shields.io/badge/Status-Development-orange?style=flat-square)]()
+
+`[ SYSTEM ONLINE ]` ` [ PASSIVE RECON ]` ` [ SECURITY ANALYSIS ]`
+
+</div>
+
+---
+
+## `01 // SYSTEM OVERVIEW`
+
+CyberLens is a web-based vulnerability assessment platform designed to analyze web applications, identify potential security weaknesses, and present findings through an interactive dashboard.
+
+It combines reconnaissance, security analysis, risk scoring, and reporting into one interface.
 
 ```bash
-alembic upgrade head
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+root@cyberlens:~# ./cyberlens --initialize
+
+[+] Loading security modules...
+[+] Initializing reconnaissance engine...
+[+] Connecting to database...
+[+] Loading vulnerability intelligence...
+[✓] CyberLens initialized successfully.
 ```
 
-Set `CORS_ORIGINS=http://localhost:3000`.
+## `02 // FEATURES`
 
-For **Full assessment** mode, also configure:
-- `ACTIVE_SCAN_API_KEY` with a non-empty random secret.
-- `ACTIVE_SCAN_AUTHORIZED_HOSTS` with exact hostnames you own or have written permission to test.
-- `ACTIVE_SCAN_SENSITIVE_HOSTS` if you want the operator-approved sensitive checks enabled for those same hosts.
+| Module | Description |
+|---|---|
+| HTTP Reconnaissance | Analyze HTTP responses and server behavior |
+| DNS Analysis | Discover DNS records and configuration |
+| WHOIS Intelligence | Retrieve domain registration information |
+| SSL/TLS Analysis | Inspect certificate and TLS configuration |
+| Security Headers | Identify missing or weak HTTP security headers |
+| Technology Detection | Fingerprint publicly exposed technologies |
+| OWASP Analysis | Identify potential OWASP-related security indicators |
+| Risk Assessment | Calculate security risk scores |
+| Scan History | Store and review previous assessments |
+| Report Generation | Generate structured scan reports |
 
-The active scan key stays on the backend and is not sent to the browser. Passive reconnaissance works without active-scan host authorization.
+## `03 // TECH STACK`
 
-### 2. Frontend
+```text
+CYBERLENS/
+│
+├── FRONTEND
+│   ├── React
+│   ├── TypeScript
+│   ├── Vite
+│   └── Tailwind CSS
+│
+├── BACKEND
+│   ├── Python
+│   ├── FastAPI
+│   ├── SQLAlchemy
+│   └── HTTPX
+│
+├── DATABASE
+│   ├── PostgreSQL
+│   ├── Supabase
+│   └── Alembic
+│
+└── SECURITY
+    ├── DNS Intelligence
+    ├── WHOIS
+    ├── SSL/TLS
+    ├── HTTP Analysis
+    └── OWASP Checks
+```
 
-From `frontend/`:
+## `04 // INSTALLATION`
+
+### Clone the repository
 
 ```bash
+git clone https://github.com/charan-cyber-1/CyberLens.git
+
+cd CyberLens
+```
+
+### Backend setup
+
+```bash
+cd backend
+
+python -m venv .venv
+
+# Linux
+source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+Configure your environment variables using `.env.example`.
+
+### Start the backend
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### Frontend setup
+
+Open another terminal:
+
+```bash
+cd frontend
+
 npm install
-cp .env.example .env
+
 npm run dev
 ```
 
-The Vite development server runs on port `3000` and proxies `/api` to `http://127.0.0.1:8000`.
+## `05 // PROJECT STRUCTURE`
 
-For a separate frontend/backend deployment, set `VITE_API_URL` to the backend API base URL (for example `https://your-api.example.com/api`) and add the frontend origin to backend `CORS_ORIGINS`.
+```text
+CyberLens/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── scanner/
+│   │   └── main.py
+│   │
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── README.md
+└── .gitignore
+```
 
-## Demo workflow
+## `06 // ROADMAP`
 
-1. Sign in with the operator account provisioned in Supabase.
-2. Choose **Passive reconnaissance** or **Full assessment**.
-3. Enter a domain you own or are authorized to assess.
-4. Passive mode collects WHOIS, DNS, TLS, HTTP and passive OWASP results.
-5. Full assessment runs passive reconnaissance first, then the backend's authorized active discovery and security checks.
-6. View the overview, OWASP coverage, headers, TLS/DNS, WHOIS, findings, discovered endpoints/forms and scan history.
-7. Download the backend-generated JSON or HTML report.
+- [x] Core backend architecture
+- [x] HTTP reconnaissance
+- [x] DNS and WHOIS analysis
+- [x] SSL/TLS inspection
+- [x] Security header analysis
+- [x] Risk scoring and findings
+- [x] Frontend dashboard integration
+- [x] Scan history integration
+- [ ] Cloud deployment
+- [ ] Extended vulnerability detection
+- [ ] Further security testing and optimization
 
-A full assessment can be rejected if its target hostname is not in `ACTIVE_SCAN_AUTHORIZED_HOSTS`. This is expected scope enforcement, not a frontend connection failure.
+## `07 // SECURITY & RESPONSIBLE USE`
+
+CyberLens is intended for authorized security assessment and educational purposes.
+
+- Only scan systems you own or have explicit permission to assess.
+- Do not use the platform for unauthorized security testing.
+- Treat scan results as indicators requiring manual validation.
+- Never expose API secrets, database credentials, or private keys.
+
+## `08 // DEVELOPER`
+
+**Developed by [charan-cyber-1](https://github.com/charan-cyber-1)**
+
+Cybersecurity | Artificial Intelligence | Web Security
+
+---
+
+<div align="center">
+
+```text
+[ CYBERLENS TERMINAL ]
+> Observe.
+> Analyze.
+> Secure.
+```
+
+**Built with curiosity. Driven by security.**
+
+</div>
