@@ -1,3 +1,4 @@
+
 # --- Web framework ---
 fastapi==0.115.6
 uvicorn[standard]==0.34.0
@@ -5,29 +6,29 @@ uvicorn[standard]==0.34.0
 # --- Database ---
 SQLAlchemy==2.0.36
 alembic==1.14.0
-asyncpg==0.30.0          # async PostgreSQL driver (Supabase)
-psycopg2-binary==2.9.10  # used by Alembic's sync migration runner
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
 
 # --- Settings / env ---
 pydantic==2.10.4
 pydantic-settings==2.7.0
 python-dotenv==1.0.1
 
-# --- Auth (Phase 3) ---
+# --- Authentication ---
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 python-multipart==0.0.20
 
-# --- HTTP client (used by scanner engine) ---
+# --- HTTP client ---
 httpx==0.28.1
 
-# --- Scanner engine (Phase 3) ---
-dnspython==2.7.0         # async DNS resolution
-python-whois==0.9.5      # passive WHOIS lookups
+# --- Scanner ---
+dnspython==2.7.0
+python-whois==0.9.5
+tldextract>=5.1
 
 # --- Testing ---
 pytest==8.3.4
 pytest-asyncio==0.25.0
 pytest-mock==3.14.0
-aiosqlite==0.20.0        # in-memory async DB for tests
-tldextract>=5.1
+aiosqlite==0.20.0
