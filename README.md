@@ -2,7 +2,7 @@
 
 <div align="center">
 
-# ⚡ CyberLens
+#  CyberLens
 
 ### `See the vulnerabilities. Understand the risks.`
 
@@ -50,7 +50,33 @@ root@cyberlens:~# ./cyberlens --initialize
 | Scan History | Store and review previous assessments |
 | Report Generation | Generate structured scan reports |
 
-## `03 // TECH STACK`
+## `03 // SCREENSHOTS`
+
+### Scanner dashboard
+
+The main interface for selecting an assessment mode, entering a target, and monitoring the scanner overview.
+
+![CyberLens scanner dashboard](/01-scanner-dashboard.webp)
+
+### Assessment in progress
+
+The assessment dialog displays the workflow stages, progress, and diagnostic events.
+
+![CyberLens scan in progress](/02-scan-in-progress.webp)
+
+### Assessment completed
+
+The completed workflow confirms that processing has finished and provides access to the results dashboard.
+
+![CyberLens scan completed](/03-scan-completed.webp)
+
+### Assessment results
+
+The dashboard presents the security posture, finding confidence, identified weaknesses, TLS information, severity distribution, and detailed assessment sections.
+
+![CyberLens assessment results](/04-assessment-results.webp)
+
+## `04 // TECH STACK`
 
 ```text
 CYBERLENS/
@@ -80,7 +106,7 @@ CYBERLENS/
     └── OWASP Checks
 ```
 
-## `04 // INSTALLATION`
+## `05 // INSTALLATION`
 
 ### Clone the repository
 
@@ -126,7 +152,9 @@ npm install
 npm run dev
 ```
 
-## `05 // PROJECT STRUCTURE`
+> **Setup note:** These commands assume the repository uses the directory structure and entry point shown below. If your current source tree uses different names, update the commands to match the actual project files.
+
+## `06 // PROJECT STRUCTURE`
 
 ```text
 CyberLens/
@@ -147,11 +175,14 @@ CyberLens/
 │   ├── public/
 │   └── package.json
 │
+├── docs/
+│   └── screenshots/
+│
 ├── README.md
 └── .gitignore
 ```
 
-## `06 // ROADMAP`
+## `07 // ROADMAP`
 
 - [x] Core backend architecture
 - [x] HTTP reconnaissance
@@ -165,7 +196,7 @@ CyberLens/
 - [ ] Extended vulnerability detection
 - [ ] Further security testing and optimization
 
-## `07 // SECURITY & RESPONSIBLE USE`
+## `08 // SECURITY & RESPONSIBLE USE`
 
 CyberLens is intended for authorized security assessment and educational purposes.
 
@@ -173,8 +204,11 @@ CyberLens is intended for authorized security assessment and educational purpose
 - Do not use the platform for unauthorized security testing.
 - Treat scan results as indicators requiring manual validation.
 - Never expose API secrets, database credentials, or private keys.
+- Respect target policies, rate limits, and applicable laws.
 
-## `08 // DEVELOPER`
+Automated assessment cannot guarantee that a target is secure. Findings may require manual verification and additional testing.
+
+## `09 // DEVELOPER`
 
 **Developed by [charan-cyber-1](https://github.com/charan-cyber-1)**
 
